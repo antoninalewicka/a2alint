@@ -139,11 +139,25 @@ func Parse(path string, data []byte) (*AgentCard, error) {
 		return nil, fmt.Errorf("parse %s: %w", path, err)
 	}
 
+	idx := indexLines(clean)
+
 	card.Path = path
 	card.Raw = clean
+	card.Lines = idx.fields
 	for name, scheme := range card.SecuritySchemes {
 		scheme.Name = name
+		scheme.Line = idx.securitySchemes[name]
 		card.SecuritySchemes[name] = scheme
+	}
+	for i := range card.Skills {
+		if i < len(idx.skills) {
+			card.Skills[i].Line = idx.skills[i]
+		}
+	}
+	for i := range card.AdditionalInterfaces {
+		if i < len(idx.interfaces) {
+			card.AdditionalInterfaces[i].Line = idx.interfaces[i]
+		}
 	}
 
 	return &card, nil
