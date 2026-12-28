@@ -151,3 +151,22 @@ func TestHasFindingsAtOrAbove(t *testing.T) {
 		t.Error("expected false for empty findings")
 	}
 }
+
+func TestAll(t *testing.T) {
+	all := All()
+	wantIDs := []string{"A2A001", "A2A002", "A2A003"}
+	if len(all) != len(wantIDs) {
+		t.Fatalf("got %d rules, want %d", len(all), len(wantIDs))
+	}
+	for i, rule := range all {
+		if rule.ID() != wantIDs[i] {
+			t.Errorf("rule[%d].ID() = %q, want %q", i, rule.ID(), wantIDs[i])
+		}
+		if rule.DefaultSeverity().Rank() == 0 {
+			t.Errorf("rule %s has invalid default severity %q", rule.ID(), rule.DefaultSeverity())
+		}
+		if rule.Description() == "" {
+			t.Errorf("rule %s has empty description", rule.ID())
+		}
+	}
+}
