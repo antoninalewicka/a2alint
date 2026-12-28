@@ -154,7 +154,10 @@ func TestHasFindingsAtOrAbove(t *testing.T) {
 
 func TestAll(t *testing.T) {
 	all := All()
-	wantIDs := []string{"A2A001", "A2A002", "A2A003"}
+	wantIDs := []string{
+		"A2A001", "A2A002", "A2A003",
+		"A2A004", "A2A005", "A2A006", "A2A007",
+	}
 	if len(all) != len(wantIDs) {
 		t.Fatalf("got %d rules, want %d", len(all), len(wantIDs))
 	}
