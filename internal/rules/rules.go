@@ -135,5 +135,9 @@ func sortFindings(findings []Finding) {
 
 // All returns the full set of built-in rules in ID order.
 func All() []Rule {
-	return nil
+	return []Rule{
+		A2A001{},
+		A2A002{},
+		A2A003{},
+	}
 }
