@@ -1,0 +1,52 @@
+{
+  "name": "Weather Assistant",
+  "description": "Provides real-time weather forecasts, alerts, and historical climate data.",
+  "url": "https://weather.example.com/a2a",
+  "version": "1.2.0",
+  "protocolVersion": "0.3.0",
+  "provider": {
+    "organization": "Example Weather Corp",
+    "url": "https://weather.example.com"
+  },
+  "documentationUrl": "https://weather.example.com/docs/a2a",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "securitySchemes": {
+    "oauth2": {
+      "type": "oauth2",
+      "description": "OAuth 2.0 client credentials flow",
+      "flows": {
+        "clientCredentials": {
+          "tokenUrl": "https://auth.example.com/oauth/token",
+          "scopes": {
+            "weather:read": "Read weather forecasts and alerts"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2": ["weather:read"]
+    }
+  ],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "get-forecast",
+      "name": "Get Weather Forecast",
+      "description": "Returns a multi-day weather forecast for a given city or coordinates.",
+      "tags": ["weather", "forecast"],
+      "examples": [
+        "What is the 5-day weather forecast for Warsaw?",
+        "Will it rain tomorrow in London?"
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Legacy Ops Agent",
+  "description": "Ops bot",
+  "url": "http://ops.example.com/a2a",
+  "version": "v1",
+  "additionalInterfaces": [
+    {
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "transport": "JSONRPC"
+    }
+  ],
+  "documentationUrl": "https://admin:supersecret@ops.example.com/docs",
+  "securitySchemes": {
+    "queryKey": {
+      "type": "apiKey",
+      "in": "query",
+      "name": "api_key"
+    }
+  },
+  "security": [
+    {
+      "missingScheme": []
+    }
+  ],
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "deploy",
+      "name": "Deploy Service",
+      "description": "Deploys services using token ghp_1234567890abcdef1234567890abcdef1234"
+    },
+    {
+      "id": "deploy",
+      "name": "Rollback Service"
+    }
+  ]
+}

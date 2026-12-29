@@ -1,0 +1,20 @@
+# Ignore specific rules globally
+ignore:
+  - A2A008
+
+# Override default severity per rule (error, warning, info)
+severity:
+  A2A009: error
+
+# Allow trusted internal hosts for A2A004 (HTTP) and A2A007 (missing/HTTP auth)
+# Note: A2A005 (SSRF / cloud metadata) is never bypassed by allowed_hosts
+allowed_hosts:
+  - internal.corp.example
+  - "*.staging.example.com"
+
+# Per-file overrides using glob patterns
+files:
+  "fixtures/**":
+    ignore:
+      - A2A004
+      - A2A007

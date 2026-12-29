@@ -1,0 +1,7 @@
+- id: a2alint
+  name: a2alint
+  description: Linter and security validator for Agent2Agent (A2A) Agent Card files
+  entry: a2alint
+  language: golang
+  files: '(^|/)(agent-card\.json|agent\.json|.*\.agent-card\.json)$'
+  types: [file]
